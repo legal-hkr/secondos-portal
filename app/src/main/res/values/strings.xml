@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Network sign-in</string>
+    <string name="label_loading">Loading…</string>
+    <string name="label_connected">Connected</string>
+    <string name="msg_certificate">The sign-in page’s certificate isn’t valid</string>
+    <string name="msg_unreachable">Can’t open the sign-in page</string>
+    <string name="msg_cant_open">Can’t open</string>
+    <string name="button_retry">Retry</string>
+</resources>

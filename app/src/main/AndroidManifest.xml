@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The network sign-in app (LOGIKA-3 §7): replaces AOSP's CaptivePortalLogin. Signed with the platform key and privileged,
+  but with a uid of its own: WebView refuses to run as the system uid (WebViewFactory).
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- The sign-in page itself (WebView) -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Following the network (validated, lost) and binding the process to it -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- CaptivePortal.reevaluateNetwork() after each page (ConnectivityService ignores it without), and the network's SSID in its
+         capabilities (removed for others): signature, defined by PlatformNetworkPermissionConfig, which the platform key signs -->
+    <uses-permission android:name="android.permission.MAINLINE_NETWORK_STACK" />
+
+    <!-- Cleartext: portals answer on plain http (the network stack's probe is http, and so is many a sign-in page) -->
+    <application
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Portal"
+        android:usesCleartextTraffic="true"
+        tools:ignore="DataExtractionRules">
+
+        <!--
+          Started by ConnectivityService for the network stack (startCaptivePortalApp: no package, resolved as an implicit
+          intent), also when Settings' "Wymaga logowania" asks for it. Priority 1, honored for privileged apps only, wins
+          over any other app answering the action. Only the system may start it (NETWORK_STACK: signature; ConnectivityService
+          starts it as the system uid): another app can't hand it a network or a page. The page survives rotation and a
+          hardware keyboard, as AOSP's.
+        -->
+        <activity
+            android:name=".PortalActivity"
+            android:configChanges="keyboardHidden|orientation|screenSize"
+            android:exported="true"
+            android:permission="android.permission.NETWORK_STACK">
+            <intent-filter android:priority="1">
+                <action android:name="android.net.conn.CAPTIVE_PORTAL" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

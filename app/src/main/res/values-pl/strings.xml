@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Logowanie do sieci</string>
+    <string name="label_loading">Wczytywanie…</string>
+    <string name="label_connected">Połączono</string>
+    <string name="msg_certificate">Strona logowania ma nieprawidłowy certyfikat</string>
+    <string name="msg_unreachable">Nie można otworzyć strony logowania</string>
+    <string name="msg_cant_open">Nie można otworzyć</string>
+    <string name="button_retry">Ponów</string>
+</resources>
