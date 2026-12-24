@@ -11,6 +11,7 @@ import android.net.http.SslError
 import android.os.Bundle
 import android.os.Handler
 import android.webkit.CookieManager
+import android.webkit.RenderProcessGoneDetail
 import android.webkit.SslErrorHandler
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceError
@@ -58,14 +59,8 @@ class PortalActivity : ComponentActivity() {
         // EXTRA_CAPTIVE_PORTAL_USER_AGENT is not read: AOSP uses it only for its own fallback probe and downloads, neither of which this app has; the page keeps WebView's own (mobile) user agent
         val url = portalUrl(intent.getStringExtra(ConnectivityManager.EXTRA_CAPTIVE_PORTAL_URL))
         val capabilities = network?.let(connectivity::getNetworkCapabilities)
-        // Nothing to sign in to (the network is gone, or the intent didn't come from the network stack): close without an answer
-        if (portal == null || network == null || capabilities == null) {
-            finishAndRemoveTask()
-            return
-        }
-        // A portal address no browser could open: the network is used as it is, as AOSP's CaptivePortalLogin answers (WANTED_AS_IS)
-        if (url == null) {
-            PortalControl.useAsIs(portal)
+        // Nothing to sign in to (the network is gone, or its portal's address is none a browser opens): close without an answer. AOSP's CaptivePortalLogin then takes the network as it is; nobody chose that here, and it may have no Internet (review)
+        if (portal == null || network == null || capabilities == null || url == null) {
             finishAndRemoveTask()
             return
         }
@@ -177,6 +172,12 @@ class PortalActivity : ComponentActivity() {
 
         override fun onReceivedError(view: WebView, request: WebResourceRequest, error: WebResourceError) {
             if (request.isForMainFrame) fail(Failure.UNREACHABLE, request.url.toString())
+        }
+
+        // The page's own process ended (its fault, or the watch ran short of memory): left alone, Android would end the app too (review). The network keeps waiting for sign-in
+        override fun onRenderProcessGone(view: WebView, detail: RenderProcessGoneDetail): Boolean {
+            close()
+            return true
         }
     }
 

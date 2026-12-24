@@ -20,11 +20,6 @@ object PortalControl {
         portal.reevaluateNetwork()
     }
 
-    /** Tells the network stack to use the network as it is (AOSP's `WANTED_AS_IS`), for a portal whose address the app can't open (MAINLINE_NETWORK_STACK). */
-    fun useAsIs(portal: CaptivePortal) {
-        portal.useNetwork()
-    }
-
     /**
      * The Wi-Fi network's SSID as Wi-Fi reports it (in quotes when it is UTF-8 text). ConnectivityService leaves it in the capabilities only for holders of NETWORK_SETTINGS or MAINLINE_NETWORK_STACK; null for other transports.
      */
