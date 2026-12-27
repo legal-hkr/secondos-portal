@@ -1,0 +1,7 @@
+v0.1.0
+
+First version:
+- The sign-in page of a network behind a captive portal, in a frame inside the round screen
+- Scrolling with the crown, zooming and panning by touch
+- Closes by itself once the network lets the watch through
+- Certificate errors on the sign-in page are never passed over

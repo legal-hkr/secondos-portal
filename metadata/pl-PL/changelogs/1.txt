@@ -1,0 +1,7 @@
+v0.1.0
+
+Pierwsza wersja:
+- Strony logowania sieci Wi-Fi, np. w hotelach i kawiarniach, w ramce dopasowanej do okrągłego ekranu
+- Przewijanie koronką, powiększanie i przesuwanie dotykiem
+- Aplikacja zamyka się sama, gdy sieć przyzna dostęp
+- Błędy certyfikatu strony logowania nigdy nie są ignorowane
